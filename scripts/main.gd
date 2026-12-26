@@ -114,6 +114,29 @@ func _build_menu() -> void:
 	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(help)
 
+	var controls := GridContainer.new()
+	controls.columns = 3
+	controls.add_theme_constant_override("h_separation", 6)
+	controls.add_theme_constant_override("v_separation", 6)
+	column.add_child(controls)
+	_add_move_button(controls, "↑", Vector2(0, -1))
+	_add_move_button(controls, "←", Vector2(-1, 0))
+	_add_move_button(controls, "↓", Vector2(0, 1))
+	_add_move_button(controls, "→", Vector2(1, 0))
+
+func _add_move_button(parent: GridContainer, label_text: String, direction: Vector2) -> void:
+	var button := Button.new()
+	button.text = label_text
+	button.custom_minimum_size = Vector2(72, 54)
+	button.button_down.connect(func(): _set_touch_direction(direction))
+	button.button_up.connect(func(): _set_touch_direction(Vector2.ZERO))
+	parent.add_child(button)
+
+func _set_touch_direction(direction: Vector2) -> void:
+	var local_id := multiplayer.get_unique_id()
+	if players.has(local_id):
+		players[local_id].set_touch_direction(direction)
+
 func _host_game() -> void:
 	var peer := ENetMultiplayerPeer.new()
 	var error := peer.create_server(PORT, MAX_PLAYERS - 1)
