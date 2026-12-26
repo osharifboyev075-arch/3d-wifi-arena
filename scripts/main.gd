@@ -122,7 +122,7 @@ func _host_game() -> void:
 		return
 	multiplayer.multiplayer_peer = peer
 	status_label.text = "Xona yaratildi! Do‘stingiz shu Wi-Fi orqali IP manzilingiz bilan kirsin."
-	_spawn_player(1)
+	spawn_player(1)
 
 func _join_game() -> void:
 	var peer := ENetMultiplayerPeer.new()
