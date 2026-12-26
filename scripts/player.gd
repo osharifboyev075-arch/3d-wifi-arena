@@ -60,7 +60,7 @@ func _physics_process(delta: float) -> void:
 		sync_timer += delta
 		if sync_timer >= 0.05 and multiplayer.multiplayer_peer != null:
 			sync_timer = 0.0
-			rpc_unreliable("receive_position", global_position, rotation.y)
+			rpc("receive_position", global_position, rotation.y)
 	else:
 		global_position = global_position.lerp(network_position, 12.0 * delta)
 		rotation.y = lerp_angle(rotation.y, network_rotation, 12.0 * delta)
